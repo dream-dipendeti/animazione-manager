@@ -40,3 +40,4 @@
 .due-items-total{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:7px;margin-top:12px;font-weight:700;color:var(--ink)}.due-items-total strong{font-size:20px}.due-items-total small{width:100%;color:var(--muted);font-weight:600}
 #rdue[readonly]{background:var(--surface2);color:var(--muted)}
 .photo-warnings{background:var(--amber-bg);color:var(--amber);padding:10px 12px;border-radius:12px;margin:12px 0}.photo-warnings p{font-size:13px;margin:5px 0;overflow-wrap:anywhere}#photo-file{max-width:100%;padding:10px;font-size:14px}#photo-result{margin:12px 0}
+.service-tab{line-height:1.2;overflow-wrap:normal;white-space:normal;word-break:normal}
