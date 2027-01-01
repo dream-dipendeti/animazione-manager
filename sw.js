@@ -1,7 +1,10 @@
-/* Cambiare la versione quando si pubblica un aggiornamento dell'app. Nessun dato utente in cache. */
-const CACHE='animazione-manager-v1.0.2';
-const FILES=['./','./index.html','./style.css','./model.js','./app.js','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png'];
-self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES))));
+/* App shell versionata: nessun dato dell'utente è conservato nella cache. */
+const VERSION='1.0.3', CACHE='animazione-manager-v'+VERSION;
+const INDEX='./index.html?v='+VERSION;
+const FILES=[INDEX,...['style.css','model.js','app.js','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png'].map(f=>'./'+f+'?v='+VERSION)];
+const ROOT=new URL('./',self.registration.scope);
+const urls=FILES.map(p=>new URL(p,ROOT).href);
+self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(urls.map(url=>new Request(url,{cache:'reload'}))))));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('animazione-manager-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('message',e=>{if(e.data==='SKIP_WAITING')self.skipWaiting();});
-self.addEventListener('fetch',event=>{const req=event.request,u=new URL(req.url);if(req.method!=='GET'||u.origin!==self.location.origin||!u.href.startsWith(self.registration.scope))return;const root=new URL('./',self.registration.scope);const file=FILES.find(p=>new URL(p,root).href===u.href);if(req.mode==='navigate'){event.respondWith(caches.match(new URL('./index.html',root).href,{cacheName:CACHE}).then(c=>c||fetch(req)));}else if(file){event.respondWith(caches.match(req,{cacheName:CACHE}).then(c=>c||fetch(req)));}});
+self.addEventListener('fetch',event=>{const req=event.request,u=new URL(req.url);if(req.method!=='GET'||u.origin!==self.location.origin||!u.href.startsWith(self.registration.scope))return;if(req.mode==='navigate'){event.respondWith(caches.match(new URL(INDEX,ROOT).href,{cacheName:CACHE}).then(c=>c||fetch(req)));}else if(urls.includes(u.href)){event.respondWith(caches.match(req,{cacheName:CACHE}).then(c=>c||fetch(req)));}});
