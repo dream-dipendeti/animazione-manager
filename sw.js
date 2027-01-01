@@ -1,5 +1,5 @@
 /* App shell versionata: nessun dato dell'utente è conservato nella cache. */
-const VERSION='1.2.1', CACHE='animazione-manager-v'+VERSION;
+const VERSION='1.3.0', CACHE='animazione-manager-v'+VERSION;
 const INDEX='./index.html?v='+VERSION;
 const FILES=[INDEX,...['style.css','model.js','app.js','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png'].map(f=>'./'+f+'?v='+VERSION)];
 const ROOT=new URL('./',self.registration.scope);
