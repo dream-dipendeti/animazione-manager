@@ -20,3 +20,7 @@
 
 /* Avviso aggiornamento persistente, sopra la barra di navigazione. */
 .update-banner[hidden]{display:none!important}.update-banner{position:fixed;z-index:18;bottom:calc(76px + env(safe-area-inset-bottom));left:12px;right:12px;max-width:595px;margin:auto;padding:10px 12px;border:1px solid #e8c260;border-radius:17px;background:#fff3d0;color:#624900;box-shadow:0 6px 21px rgba(0,0,0,.14);display:flex;align-items:center;justify-content:space-between;gap:12px}.update-banner b{font-size:13px;font-weight:800;display:block}.update-banner small{font-size:11px;display:block;line-height:1.3}.update-banner button{flex:none;min-height:42px;padding:8px 13px}.has-update{padding-bottom:calc(176px + env(safe-area-inset-bottom))}.has-update .sticky-save{bottom:calc(150px + env(safe-area-inset-bottom))}.has-update #toast{bottom:calc(168px + env(safe-area-inset-bottom))}@media(prefers-color-scheme:dark){.update-banner{background:#433516;color:#ffe4a0;border-color:#967327}}
+/* Typed supplementary work fields */
+#night-option[hidden]{display:none}
+.extra-hours{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--ink);font-size:13px;font-weight:700;background:var(--surface2);padding:5px 8px;border-radius:10px}
+.extra-hours input{width:88px;min-width:0;text-align:right}
